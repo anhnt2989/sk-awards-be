@@ -14,6 +14,7 @@ use Illuminate\Support\Facades\Hash;
  * Source: "DS HỘI ĐỒNG GIÁM KHẢO GIẢI THƯỞNG VIET NAM RỒNG XANH-H3.docx", minus the six names marked red and underlined
  * (Hoàng Hữu Hạnh, Hồ Đức Thắng, Lê Nam Trung, Trần Quang Diệu, Trần Nam Tú, Trần Tuệ Tri: they already have
  * accounts J8, J9, J11, J12, J13, J16 from AwardSystemSeeder), plus TS. Lê Thu Hà.
+ * The last three come from the names highlighted in "Scan - QĐ- Thành lập HĐ Gk Rồng Xanh.pdf" (Quyết định 15/QĐ-VIDTI).
  *
  * Creates the accounts and, when RXA-2026 exists (RongXanhAwards2026Seeder), adds them to that program.
  * Safe to re-run: an email that already has an account is left untouched.
@@ -40,6 +41,9 @@ class RongXanhJudgesSeeder extends Seeder
         ['name' => 'Ông Huy Nguyễn',                  'email' => 'judgehuynguyen@sk.vn',    'password' => 'huynguyen31',    'title' => 'Trưởng Ban Công nghệ, Hiệp hội Dữ liệu quốc gia (NDA)'],
         ['name' => 'Ông Đỗ Đăng Thường',              'email' => 'judgethuongdo@sk.vn',     'password' => 'thuongdo32',     'title' => 'Giám đốc Điều hành Sáng tạo, The Purpose Group'],
         ['name' => 'TS. Lê Thu Hà',                   'email' => 'judgehale@sk.vn',         'password' => 'hale33',         'title' => 'Phó Chủ nhiệm Văn phòng Quốc hội'],
+        ['name' => 'TS. Nguyễn Văn Bảy',              'email' => 'judgebaynguyen@sk.vn',    'password' => 'baynguyen34',    'title' => 'Phó Cục trưởng Cục Sở hữu trí tuệ, Bộ Khoa học và Công nghệ'],
+        ['name' => 'TS. Trịnh Lê Anh',                'email' => 'judgeanhtrinh@sk.vn',     'password' => 'anhtrinh35',     'title' => 'Khoa Du lịch, Trường Đại học Khoa học Xã hội và Nhân văn, Đại học Quốc gia Hà Nội'],
+        ['name' => 'Ông Nguyễn Lâm Thanh',            'email' => 'judgethanhnguyen@sk.vn',  'password' => 'thanhnguyen36',  'title' => 'Tổng Giám đốc TikTok Việt Nam'],
     ];
 
     public function run(): void
