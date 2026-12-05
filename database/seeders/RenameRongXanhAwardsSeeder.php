@@ -3,53 +3,43 @@
 namespace Database\Seeders;
 
 use App\Models\Program;
-use App\Models\ProgramCategory;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 
 /**
- * Fixes the award name entered through the admin UI: "Giải thưởng Rồng Xanh Việt Nam" -> "Giải thưởng Việt Nam Rồng Xanh",
- * the official name in Quy chế 16/QC-VIDTI and Quyết định 15/QĐ-VIDTI.
- * Looks at program names and descriptions and category names. Safe to re-run: nothing is left to replace the second time.
+ * Gives the Rồng Xanh program its full name, "Giải thưởng Việt Nam Rồng Xanh - Rong Xanh Awards".
+ * RongXanhAwards2026Seeder first created it as "Việt Nam Rồng Xanh - Rong Xanh Awards", without "Giải thưởng".
+ * Only a program whose whole name is in OLD_NAMES is renamed, so re-running changes nothing.
  *
  * php artisan db:seed --class=RenameRongXanhAwardsSeeder
  */
 class RenameRongXanhAwardsSeeder extends Seeder
 {
-    private const FROM = 'Giải thưởng Rồng Xanh Việt Nam';
+    private const OLD_NAMES = [
+        'Việt Nam Rồng Xanh - Rong Xanh Awards',
+    ];
 
-    private const TO = 'Giải thưởng Việt Nam Rồng Xanh';
+    private const NEW_NAME = 'Giải thưởng Việt Nam Rồng Xanh - Rong Xanh Awards';
 
     public function run(): void
     {
         $changed = 0;
 
-        // Matched in PHP, not with LIKE: MySQL's default collation ignores accents and would match other spellings
+        // Compared in PHP, not in SQL: MySQL's default collation ignores case and accents
         DB::transaction(function () use (&$changed) {
             foreach (Program::all() as $program) {
-                $name        = str_replace(self::FROM, self::TO, $program->name);
-                $description = $program->description === null ? null : str_replace(self::FROM, self::TO, $program->description);
-
-                if ($name !== $program->name || $description !== $program->description) {
-                    $program->update(['name' => $name, 'description' => $description]);
-                    $this->command?->info("Chương trình {$program->id}: {$name}");
-                    $changed++;
+                if (! in_array($program->name, self::OLD_NAMES, true)) {
+                    continue;
                 }
-            }
 
-            foreach (ProgramCategory::all() as $category) {
-                $name = str_replace(self::FROM, self::TO, $category->name);
-
-                if ($name !== $category->name) {
-                    $category->update(['name' => $name]);
-                    $this->command?->info("Hạng mục {$category->id}: {$name}");
-                    $changed++;
-                }
+                $program->update(['name' => self::NEW_NAME]);
+                $this->command?->info("Chương trình {$program->id}: {$program->name}");
+                $changed++;
             }
         });
 
         if ($changed === 0) {
-            $this->command?->warn('Không có tên hay mô tả nào chứa "' . self::FROM . '", không đổi gì.');
+            $this->command?->warn('Không có chương trình nào tên "' . implode('" hoặc "', self::OLD_NAMES) . '", không đổi gì.');
         }
     }
 }

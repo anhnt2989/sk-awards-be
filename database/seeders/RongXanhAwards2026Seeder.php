@@ -392,7 +392,7 @@ class RongXanhAwards2026Seeder extends Seeder
     {
         $program = Program::create([
             'id'          => $id,
-            'name'        => 'Việt Nam Rồng Xanh - Rong Xanh Awards',
+            'name'        => 'Giải thưởng Việt Nam Rồng Xanh - Rong Xanh Awards',
             'year'        => self::YEAR,
             'abbr'        => self::ABBR,
             'color'       => '#1d4ed8',
